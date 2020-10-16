@@ -16,7 +16,8 @@ label="Invoke $channel/$cli/$peer $command"
 echo "[testing] $label"
 
 response="$(
-  docker exec -e CORE_PEER_ADDRESS="$peer:7051" "$cli" peer chaincode invoke \
+  docker exec "$cli" peer chaincode invoke \
+    --peerAddresses "$peer:7051" \
     -C "$channel" \
     -n "$chaincode" \
     -c "$command" \
