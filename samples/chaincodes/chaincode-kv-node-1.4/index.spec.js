@@ -30,7 +30,6 @@ class KVContractMockStub extends ChaincodeMockStub {
       ? undefined
       : Object.keys(transient).reduce((map, k) => map.set(k, transient[k]), new Map());
     const { payload } = await this.mockInvoke(uuid.v1(), args, transientMap);
-    console.log(args, transient, payload)
     try {
       return JSON.parse(payload.toString());
     } catch (_e) {
