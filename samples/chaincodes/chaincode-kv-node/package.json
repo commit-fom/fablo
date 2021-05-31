@@ -1,5 +1,5 @@
 {
-  "name": "chaincode-kv-node",
+  "name": "chaincode-kv-node-1.4",
   "version": "0.1.0",
   "main": "index.js",
   "engines": {
@@ -14,8 +14,8 @@
   },
   "author": "SoftwareMill",
   "dependencies": {
-    "fabric-contract-api": "~1.4.5",
-    "fabric-shim": "~1.4.5"
+    "fabric-contract-api": "^2.3.0",
+    "fabric-shim": "^2.3.0"
   },
   "devDependencies": {
     "@theledger/fabric-mock-stub": "^5.0.1",
