@@ -13,8 +13,7 @@ if [ -z "$version" ]; then
 fi
 
 listChaincodes() {
-  docker exec "$cli" peer lifecycle chaincode querycommitted \
-    --peerAddresses="$peer" \
+  docker exec -e CORE_PEER_ADDRESS="$peer" "$cli" peer lifecycle chaincode querycommitted \
     --channelID "$channel"
 }
 
