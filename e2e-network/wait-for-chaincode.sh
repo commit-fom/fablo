@@ -13,13 +13,12 @@ if [ -z "$version" ]; then
 fi
 
 listChaincodes() {
-  docker exec -e CORE_PEER_ADDRESS="$peer" "$cli" peer chaincode list \
-    -C "$channel" \
-    --instantiated
+  docker exec -e CORE_PEER_ADDRESS="$peer" "$cli" peer lifecycle chaincode querycommitted \
+    --channelID "$channel"
 }
 
 for i in $(seq 1 90); do
-  echo "➜ verifying if chaincode ($chaincode/$version) is ready on $channel/$cli/$peer ($i)..."
+  echo "➜ verifying if chaincode ($chaincode/$version) is committed on $channel/$cli/$peer ($i)..."
 
   if listChaincodes 2>&1 | grep "$search_string"; then
     echo "✅ ok: Chaincode $chaincode/$version is ready on $channel/$cli/$peer!"
