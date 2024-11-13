@@ -16,8 +16,8 @@
         "orderers": [
           {
             "groupName": "group1",
-            "type": "raft",
-            "instances": 1
+            "type": "BFT",
+            "instances": 4
           }
         ]
       },
